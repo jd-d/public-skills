@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+artifacts/
+_imported-threads/
+*.jsonl
+*.sqlite*
+.env*
+auth.json
+last-find.json
