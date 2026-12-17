@@ -8,6 +8,7 @@ own instructions and any helper scripts or references. MIT licensed; see [LICENS
 | Skill | Purpose | Status |
 | --- | --- | --- |
 | [resume-find-multi-account](skills/resume-find-multi-account/SKILL.md) | Find local Codex conversations across accounts; resume existing chats or natively fork selected cross-account history | Preview |
+| [speed-reader](skills/speed-reader/SKILL.md) | Present text as an interactive, themed one-word-at-a-time reader in chat or offline HTML | Preview |
 
 ## Install a skill
 
@@ -15,11 +16,13 @@ Ask Codex's built-in installer:
 
 ```text
 $skill-installer install skills/resume-find-multi-account from jd-d/public-skills
+$skill-installer install skills/speed-reader from jd-d/public-skills
 ```
 
 Or copy the complete `skills/resume-find-multi-account` folder into
 `~/.agents/skills/resume-find-multi-account`, keeping its `scripts/` and `references/` subfolders.
-Invoke `$resume-find-multi-account`. If the skill catalogue does not refresh, start a fresh chat.
+Invoke `$resume-find-multi-account`. For Speed Reader, copy the complete `skills/speed-reader` folder
+instead and invoke `$speed-reader`. If the skill catalogue does not refresh, start a fresh chat.
 
 The helper needs Python 3.10+ with SQLite support and uses only the standard library. No API key
 or AgentsView installation is required for local Codex discovery. AgentsView is optional for
@@ -43,6 +46,25 @@ python skills/resume-find-multi-account/scripts/find_threads.py recent --no-arch
 
 Use `CODEX_HOME` or repeat `--codex-home` for other known local Codex stores. `--no-archive` makes
 no AgentsView requests. Outputs are private metadata; keep real titles, IDs and paths out of issues.
+
+## Speed Reader
+
+Convert permitted text, accessible articles or documents into an interactive rapid serial visual
+presentation (RSVP) reader. The skill prefers inline interactive rendering when the host supports
+it; the standalone HTML fallback runs in a JavaScript-capable browser without a server.
+The bundled Python 3.10+ generator uses only the standard library. The reader offers speed, seek,
+play/pause, independent color themes, fonts, text size and optional punctuation pauses.
+
+```text
+python skills/speed-reader/scripts/build_reader.py --input article.txt --output reader.html --format html --theme sepia --font palatino --wpm 300
+```
+
+The generator and the reader make no network requests and use no external fonts or persistent
+browser storage. The surrounding agent's extraction and rendering are separate operations.
+Generated HTML embeds the full selected text and source label in unencrypted form: **do not commit
+or publicly share actual inputs or output readers unless authorized**. Use private scratch paths,
+and keep signed URLs and credentials out of attribution labels. The themed reader's generator
+and playback logic have been tested; browser/client compatibility still requires live acceptance.
 
 ## Compatibility and privacy
 

@@ -55,3 +55,26 @@ Suitable for a public **preview**, subject to the owner's approval of the final 
 Keep the version/platform limitations prominent. Stable release requires broader native runtime
 acceptance. See the accompanying manifest for the exact allowlisted bytes and the SHA-256 file
 for the archive checksum. A pattern scan is supporting evidence, not proof of absence of secrets.
+
+## Speed Reader public preview (2026-12-17)
+
+- Allowlist: skill instructions, generic UI metadata, the original HTML/CSS/JavaScript template,
+  standard-library Python generator, and synthetic regression tests. No personal skill directory
+  identifiers, account data, source documents, exported chats, populated reader pages, generated
+  caches, original private repository history, or platform-generated icon are included.
+- Manually inspected the allowlisted files and scanned for credential patterns, personal identifiers,
+  private paths, and runtime identifiers. No such content was found. Pattern matching supports
+  the review but cannot guarantee the absence of all secrets.
+- The generator opens only the explicitly selected input and output and the bundled template.
+  The reader has no network calls, telemetry, external resource loading, cookie access or persistent
+  browser storage. The surrounding agent or host may still process the source text.
+- Untrusted text is embedded as escaped JSON and displayed as text, not executable markup.
+  Synthetic tests check script-tag breakouts, title/source escaping, no network/storage APIs,
+  expected output formats/settings, and rejection of empty text or invalid settings.
+- Generated files contain the full selected text, title and source label in unencrypted form. Treat
+  these as private data, not distributable skill assets. The skill explicitly warns against sharing
+  or committing them and against including signed URLs, credentials or sensitive attribution.
+- All 18 repository unit tests passed locally (13 existing, 5 new). The themed playback controls
+  were also logic-tested separately. The current themed interface has not been live-tested in a
+  browser; inline rendering depends on host capabilities. Suitable as a public preview, not a
+  blanket security audit or client-compatibility guarantee.

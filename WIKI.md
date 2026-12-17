@@ -9,3 +9,12 @@ successfully resumed it. Close/unload is optional, and the writer lifecycle is n
 Stored history readback does not prove successful model continuation or default-picker visibility.
 Preserve the original directory and use the child ID in handoff commands. Inline `/resume <id>`
 was verified in the official CLI 0.169.0 source. Future runtimes require capability rechecking.
+
+## Speed Reader preview
+
+The default is direct interactive rendering when supported, otherwise a standalone HTML document.
+The Python standard-library generator and embedded reader are network-free, but the surrounding
+agent's source retrieval and conversation are not necessarily offline. Source content is deliberately
+embedded in plaintext and is not part of the public distribution. A generic earlier inline prototype
+was accepted; updated themed playback was logic-tested and the generator passed synthetic tests.
+Live themed UI acceptance remains pending.

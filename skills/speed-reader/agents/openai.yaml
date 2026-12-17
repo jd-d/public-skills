@@ -1,0 +1,4 @@
+interface:
+  display_name: "Speed Reader"
+  short_description: "Read text in an interactive, themed speed reader"
+  default_prompt: "Use $speed-reader to read this text in an interactive reader directly in the chat."

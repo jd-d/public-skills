@@ -1,0 +1,82 @@
+<div id="speed-reader" data-theme="auto">
+<style>
+#speed-reader{--bg:#edf2f4;--panel:#fff;--ink:#172e36;--muted:#526c75;--line:#cbd9dc;--accent:#007d78;--button:#fff;--stage:#152c3b;--stage-ink:#f6faf8;--focus:#7fe8cf;--mark:#71928e;--play-ink:#fff;--font:Georgia,"Times New Roman",serif;--size:44px;font:15px/1.45 system-ui,sans-serif;max-width:680px;margin:auto;padding:16px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:18px}
+#speed-reader *{box-sizing:border-box}
+#speed-reader[data-theme=paper]{--bg:#faf9f5;--panel:#fffefa;--ink:#252722;--muted:#64675e;--line:#dbdcd2;--accent:#396b5d;--stage:#fffefa;--stage-ink:#252722;--focus:#9d341f;--mark:#a3a99b}
+#speed-reader[data-theme=sepia]{--bg:#eee2c8;--panel:#f8ecd5;--ink:#4b3521;--muted:#70583b;--line:#d4bd96;--accent:#8a491f;--stage:#f8ecd5;--stage-ink:#4b3521;--focus:#a63d25;--mark:#a88e6b;--button:#fcf1d9}
+#speed-reader[data-theme=gray]{--bg:#d5d9dc;--panel:#e6e9eb;--ink:#252b31;--muted:#505b62;--line:#b6bfc4;--accent:#365e76;--stage:#e6e9eb;--stage-ink:#20282d;--focus:#a52b31;--mark:#8c9ba3;--button:#f5f7f8}
+#speed-reader[data-theme=blue]{--bg:#e3edf6;--panel:#f3f8fd;--ink:#173650;--muted:#496982;--line:#bccfde;--accent:#205d9a;--stage:#f3f8fd;--stage-ink:#173650;--focus:#b13824;--mark:#88a7bd;--button:#f8fbff}
+#speed-reader[data-theme=night]{--bg:#20282e;--panel:#2b363d;--ink:#e6eded;--muted:#b4c3c6;--line:#48616b;--accent:#76ded0;--stage:#151e22;--stage-ink:#e5efee;--focus:#79eccb;--mark:#648a84;--button:#2e414a;--play-ink:#102627}
+#speed-reader[data-theme=amber]{--bg:#29241c;--panel:#30281c;--ink:#f4dfbb;--muted:#d0ad7b;--line:#665438;--accent:#f4c578;--stage:#17130d;--stage-ink:#f3dfb8;--focus:#ffb75c;--mark:#8d7045;--button:#3c3120;--play-ink:#35230d}
+#speed-reader[data-theme=black]{--bg:#090909;--panel:#121212;--ink:#ededed;--muted:#b3b3b3;--line:#3a3a3a;--accent:#a9e3ce;--stage:#000;--stage-ink:#f5f5f5;--focus:#90efb6;--mark:#777;--button:#1b1b1b;--play-ink:#122618}
+@media(prefers-color-scheme:dark){#speed-reader[data-theme=auto]{--bg:#20282e;--panel:#2b363d;--ink:#e6eded;--muted:#b4c3c6;--line:#48616b;--accent:#76ded0;--stage:#151e22;--stage-ink:#e5efee;--focus:#79eccb;--mark:#648a84;--button:#2e414a;--play-ink:#102627}}
+#speed-reader h2{margin:0 0 3px;font-size:19px;line-height:1.3;overflow-wrap:anywhere}#speed-reader .sr-source{color:var(--muted);font-size:12px;overflow-wrap:anywhere;margin-bottom:12px}#speed-reader .sr-source:empty{display:none}
+#speed-reader .sr-stage{position:relative;background:var(--stage);color:var(--stage-ink);border:1px solid var(--line);border-radius:13px;height:176px;display:grid;align-content:center;overflow:hidden;padding:0 12px;margin:12px 0}
+#speed-reader .sr-stage:before,#speed-reader .sr-stage:after{content:"";position:absolute;height:22px;border-left:1px solid var(--mark);left:50%}#speed-reader .sr-stage:before{top:0}#speed-reader .sr-stage:after{bottom:0}
+#speed-reader .sr-word{display:grid;grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr);align-items:baseline;font-family:var(--font);font-size:min(var(--size),13vw);line-height:1.2;white-space:pre;direction:ltr}
+#speed-reader .sr-left{text-align:right}#speed-reader .sr-right{text-align:left}#speed-reader .sr-focus{font-weight:bold;color:var(--focus)}#speed-reader .sr-word[dir=rtl]{direction:rtl}#speed-reader .sr-word[dir=rtl] .sr-left{text-align:left}#speed-reader .sr-word[dir=rtl] .sr-right{text-align:right}
+#speed-reader .sr-meta,#speed-reader .sr-speed{display:flex;justify-content:space-between;align-items:center;gap:8px}#speed-reader .sr-meta{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}#speed-reader .sr-speed{font-weight:600;margin-top:12px}#speed-reader .sr-speed strong{color:var(--accent);font-size:23px}
+#speed-reader button,#speed-reader select,#speed-reader textarea{font:inherit;color:var(--ink);background:var(--button);border:1px solid var(--line);border-radius:9px}
+#speed-reader button{padding:9px 12px;min-height:44px;font-weight:650;cursor:pointer}#speed-reader button:disabled{opacity:.5;cursor:default}#speed-reader .sr-play{background:var(--accent);color:var(--play-ink);min-width:102px;border:0}
+#speed-reader .sr-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0}#speed-reader input[type=range]{width:100%;height:28px;accent-color:var(--accent);margin:0}
+#speed-reader .sr-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+#speed-reader .sr-settings label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+#speed-reader select{padding:9px 6px;min-height:42px;width:100%;color:var(--ink)}#speed-reader .sr-check{font-size:13px;display:flex;gap:8px;align-items:center;min-height:36px}#speed-reader .sr-check input{width:18px;height:18px;accent-color:var(--accent)}
+#speed-reader details{margin-top:7px;font-size:13px}#speed-reader summary{cursor:pointer;padding:9px 0;color:var(--muted)}#speed-reader textarea{width:100%;height:150px;resize:vertical;line-height:1.6;padding:10px;margin:4px 0 9px;font-family:var(--font)}#speed-reader :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<h2 data-sr="title">Speed reader</h2><div class="sr-source" data-sr="source"></div>
+<div class="sr-stage" aria-label="Current word"><div class="sr-word" data-sr="word"><span class="sr-left" data-sr="left"></span><span class="sr-focus" data-sr="focus">R</span><span class="sr-right" data-sr="right">eady?</span></div></div>
+<div class="sr-meta"><span data-sr="progress"></span><span data-sr="remaining"></span></div>
+<input data-sr="seek" type="range" min="0" value="0" aria-label="Reading position">
+<div class="sr-controls"><button data-sr="back" aria-label="Rewind ten words">↶ 10</button><button data-sr="play" class="sr-play">▶ Play</button><button data-sr="next" aria-label="Skip ten words">10 ↷</button><button data-sr="reset" aria-label="Restart">↺</button></div>
+<div class="sr-speed"><label for="sr-speed-input">Reading speed</label><strong><span data-sr="wpm">300</span> WPM</strong></div>
+<div class="sr-meta"><button data-sr="slow" aria-label="Decrease speed">−</button><input id="sr-speed-input" data-sr="speed" type="range" min="100" max="1000" step="1" value="300" aria-label="Words per minute"><button data-sr="fast" aria-label="Increase speed">+</button></div>
+<div class="sr-settings">
+<label>Theme<select data-sr="theme"><option value="auto">Auto</option><option value="paper">Paper</option><option value="sepia">Sepia</option><option value="gray">Soft gray</option><option value="blue">Cool blue</option><option value="night">Night</option><option value="amber">Amber night</option><option value="black">OLED black</option></select></label>
+<label>Reading font<select data-sr="font"><option value="serif">Georgia · Serif</option><option value="palatino">Palatino · Book</option><option value="baskerville">Baskerville · Classic</option><option value="sans">System · Sans</option><option value="arial">Arial · Clean</option><option value="mono">Monospace</option></select></label>
+</div>
+<label class="sr-meta">Text size <span data-sr="sizeLabel">44 px</span></label><input data-sr="size" type="range" min="25" max="72" value="44" aria-label="Reading text size">
+<label class="sr-check"><input data-sr="pauses" type="checkbox" checked> Extra punctuation pauses</label>
+<details data-sr="full"><summary>Read or replace the full text</summary><textarea data-sr="text" aria-label="Reader text" dir="auto"></textarea><button data-sr="load">Load this text</button></details>
+<script type="application/json" data-sr="data">__READER_PAYLOAD__</script>
+</div>
+<script>
+(()=>{
+const root=document.getElementById("speed-reader"),$=k=>root.querySelector('[data-sr="'+k+'"]'),data=JSON.parse($("data").textContent);
+const fonts={serif:'Georgia,"Times New Roman",serif',palatino:'Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif',baskerville:'Baskerville,"Goudy Old Style",Georgia,serif',sans:'system-ui,-apple-system,sans-serif',arial:'Arial,Helvetica,sans-serif',mono:'ui-monospace,Menlo,Consolas,monospace'};
+const seg=typeof Intl.Segmenter==="function"?new Intl.Segmenter(undefined,{granularity:"grapheme"}):null;
+let words=[],tail=[],cursor=0,running=false,finished=false,timer=null;
+const speed=()=>Number($("speed").value),weight=t=>t.end?1.9:/[.!?…]["'”’)]*$/.test(t.word)?1.65:/[,;:]["'”’)]*$/.test(t.word)?1.3:1;
+function stop(){running=false;clearTimeout(timer);$("play").textContent=finished?"▶ Replay":"▶ Play"}
+function render(){
+ if(!words.length)return;
+ const w=words[cursor].word,a=seg?Array.from(seg.segment(w),s=>s.segment):Array.from(w);
+ let start=a.findIndex(c=>/[\p{L}\p{N}]/u.test(c)),end=a.length-1;
+ while(end>start&&!/[\p{L}\p{N}]/u.test(a[end]))end--;
+ const k=start<0?0:start+Math.floor((end-start)*.35);
+ $("word").dir=/^[\p{P}\p{S}]*[\p{Script=Arabic}\p{Script=Hebrew}]/u.test(w)?"rtl":"ltr";
+ $("left").textContent=a.slice(0,k).join("");$("focus").textContent=a[k];$("right").textContent=a.slice(k+1).join("");
+ $("word").style.fontSize="";
+ const width=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().width},base=parseFloat(getComputedStyle($("word")).fontSize),available=$("word").clientWidth*.48,longest=Math.max(width($("left")),width($("right")),1);
+ if(available>0&&longest>available)$("word").style.fontSize=base*available/longest+"px";
+ $("seek").value=cursor;$("progress").textContent=(cursor+1).toLocaleString()+" / "+words.length.toLocaleString()+" words";$("wpm").textContent=speed();
+ const s=finished?0:Math.ceil(60/speed()*($("pauses").checked?tail[cursor]:words.length-cursor));
+ $("remaining").textContent=finished?"Finished":(s>=60?Math.floor(s/60)+"m "+s%60+"s":s+"s")+" left";
+ $("back").disabled=cursor===0;$("next").disabled=cursor===words.length-1;
+}
+function schedule(){clearTimeout(timer);if(!running)return;timer=setTimeout(()=>{if(cursor>=words.length-1){finished=true;stop();render();return}cursor++;render();schedule()},60000/speed()*($("pauses").checked?weight(words[cursor]):1))}
+function move(i){if(!words.length)return;cursor=Math.max(0,Math.min(words.length-1,i));finished=false;render();schedule()}
+function setSpeed(n){$("speed").value=Math.max(100,Math.min(1000,n));render();schedule()}
+function setAppearance(){root.dataset.theme=$("theme").value;root.style.setProperty("--font",fonts[$("font").value]);root.style.setProperty("--size",$("size").value+"px");$("sizeLabel").textContent=$("size").value+" px";render()}
+function load(){const text=$("text").value.trim();if(!text)return;stop();words=[];text.replace(/\r\n?/g,"\n").split(/\n\s*\n/).forEach(p=>{const a=p.match(/\S+/gu)||[];a.forEach((word,i)=>words.push({word,end:i===a.length-1}));});tail=new Float64Array(words.length+1);for(let i=words.length-1;i>=0;i--)tail[i]=tail[i+1]+weight(words[i]);cursor=0;finished=false;$("seek").max=words.length-1;render();stop();$("full").open=false}
+$("title").textContent=data.title;$("source").textContent=data.source;$("text").value=data.text;$("speed").value=data.wpm;$("theme").value=data.theme;$("font").value=data.font;$("size").value=data.size;
+$("play").onclick=()=>{if(running){stop();return}if(!words.length)return;if(finished){cursor=0;finished=false}running=true;$("play").textContent="❚❚ Pause";render();schedule()};
+$("back").onclick=()=>move(cursor-10);$("next").onclick=()=>move(cursor+10);$("reset").onclick=()=>{stop();move(0);stop()};$("seek").oninput=()=>move(Number($("seek").value));
+$("speed").oninput=()=>setSpeed(speed());$("slow").onclick=()=>setSpeed(speed()-25);$("fast").onclick=()=>setSpeed(speed()+25);$("pauses").onchange=()=>{render();schedule()};
+$("theme").onchange=setAppearance;$("font").onchange=setAppearance;$("size").oninput=setAppearance;$("load").onclick=load;
+$("full").addEventListener("toggle",()=>{if($("full").open&&running)stop()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&running)stop()});window.addEventListener("resize",render);
+root.addEventListener("keydown",e=>{if(/^(BUTTON|INPUT|SELECT|TEXTAREA|SUMMARY)$/.test(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey)return;const a={" ":()=>$("play").click(),ArrowLeft:()=>move(cursor-10),ArrowRight:()=>move(cursor+10),ArrowUp:()=>setSpeed(speed()+25),ArrowDown:()=>setSpeed(speed()-25)};if(a[e.key]){e.preventDefault();a[e.key]()}});root.tabIndex=0;
+load();setAppearance();
+})();
+</script>
